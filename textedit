@@ -1,0 +1,31 @@
+
+import string
+import getpass
+
+def check_password(password):
+    score = 0
+
+    if len(password) >= 12:
+        score += 1
+    if any(c.isupper() for c in password):
+        score += 1
+    if any(c.islower() for c in password):
+        score += 1
+    if any(c.isdigit() for c in password):
+        score += 1
+    if any(c in string.punctuation for c in password):
+        score += 1
+
+    print("\nPassword Strength:", end=" ")
+
+    if score <= 2:
+        print("WEAK")
+    elif score <= 4:
+        print("MEDIUM")
+    else:
+        print("STRONG")
+
+    print("Score:", score, "/ 5")
+
+password = getpass.getpass("Enter a test password: ")
+check_password(password)
